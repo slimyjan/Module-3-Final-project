@@ -393,6 +393,102 @@ QUALITY WORK ↓
     align-items: center;
 }
 
+/* --- QUALITY WORK SECTION --- */
+
+
+#quality .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 64px;
+}
+
+.quality__left-col {
+    flex: 1;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+}
+
+.quality__sub-title {
+    color: #6415ff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+    text-transform: uppercase;
+}
+
+.quality__main-title {
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+.quality__para {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #7c8ba1;
+    margin-bottom: 32px;
+}
+
+.quality__btn {
+    background-color: #6415ff;
+    color: white;
+    text-decoration: none;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-weight: bold;
+    font-size: 14px;
+    align-self: flex-start;
+    transition: all 300ms ease;
+    box-shadow: 0 4px 14px rgba(100, 21, 255, 0.2);
+}
+
+.quality__btn:hover {
+    background-color: #4d00e2;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(100, 21, 255, 0.35);
+}
+
+.quality__right-col {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.quality__image-container {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+}
+
+.quality__img {
+    width: 100%;
+    height: auto;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    background-color: white;
+    position: relative;
+    z-index: 2; 
+}
+
+.quality__dot-accent {
+    position: absolute;
+    bottom: -32px;
+    right: -32px;
+    width: 120px;
+    height: 120px;
+    z-index: 1;
+    opacity: 0.8;
+    
+    background-image: radial-gradient(#6415ff 20%, transparent 20%);
+    background-size: 12px 12px;
+}
 
 /* 
 
@@ -557,5 +653,23 @@ MOBILE RESPONSIVENESS ↓
     .features__grid {
         grid-template-columns: 1fr; 
         gap: 36px 0;
+    }
+}
+
+@media (max-width: 992px) {
+    #quality .row {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 48px;
+    }
+    .quality__left-col {
+        align-items: center;
+        text-align: center;
+    }
+    .quality__btn {
+        align-self: center; /* Centers the button inside stack configurations */
+    }
+    .quality__dot-accent {
+        display: none; /* Safely hides the hanging desktop dot matrix on tight screens */
     }
 }
