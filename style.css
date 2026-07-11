@@ -503,6 +503,112 @@ STEPS ↓
     align-items: center;
 }
 
+/* --- STEPS SECTION --- */
+
+#steps .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 64px;
+}
+
+/* Left Column: Image setup */
+.steps__left-col {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.steps__image-container {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    padding-bottom: 40px; /* Gives room for the hanging dots below */
+}
+
+.steps__img {
+    width: 100%;
+    height: auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* Dots positioned perfectly centered underneath the image */
+.steps__dot-accent {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 140px;
+    height: 60px;
+    z-index: 1;
+    opacity: 0.4;
+    background-image: radial-gradient(#6415ff 20%, transparent 20%);
+    background-size: 14px 14px;
+}
+
+/* Right Column: Content setup */
+.steps__right-col {
+    flex: 1;
+    max-width: 520px;
+    display: flex;
+    flex-direction: column;
+}
+
+.steps__sub-title {
+    color: #6415ff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+}
+
+.steps__main-title {
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 40px;
+}
+
+/* Steps List Container */
+.steps__list {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.step__item {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+}
+
+/* The big large numbers */
+.step__number {
+    font-size: 32px;
+    font-weight: 700;
+    color: #cbd5e0; /* Light gray color */
+    line-height: 1;
+}
+
+.step__text {
+    display: flex;
+    flex-direction: column;
+}
+
+.step__title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.step__para {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #7c8ba1;
+}
+
 
 /* 
 
@@ -671,5 +777,19 @@ MOBILE RESPONSIVENESS ↓
     }
     .quality__dot-accent {
         display: none; /* Safely hides the hanging desktop dot matrix on tight screens */
+    }
+}
+
+@media (max-width: 992px) {
+    #steps .row {
+        flex-direction: column; 
+        text-align: center;
+        gap: 48px;
+    }
+    .step__item {
+        text-align: left;
+    }
+    .steps__dot-accent {
+        display: none; 
     }
 }
