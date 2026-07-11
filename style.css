@@ -636,29 +636,175 @@ PRICING ↓
     align-items: center;
 }
 
-/* 
-
-TESTIMONIALS ↓
-
-*/
-
-
-#testimonials .row {
+#pricing .row {
     display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
 }
 
+.pricing__header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 64px auto;
+}
 
-/* 
+.pricing__sub-title {
+    color: #6415ff;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 16px;
+}
 
-START / CALL TO ACTION ↓
+.pricing__main-title {
+    font-size: 38px;
+    font-weight: 900;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
 
-*/
+.pricing__para {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #7c8ba1;
+}
 
+.pricing__cards-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch; 
+    gap: 32px;
+    width: 100%;
+    max-width: 1100px;
+}
 
-
-#start .row {
-    position: relative;
+.pricing__card {
+    flex: 1;
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.02);
+}
+
+.pricing__card--personal { border-top: 5px solid #319795; }
+.pricing__card--enterprise { border-top: 5px solid #f56565; }
+
+.card__top {
+    padding: 32px 24px;
+    border-bottom: 2px solid #edf2f7;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card__plan-name {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.card__price {
+    font-size: 48px;
+    font-weight: 900;
+}
+
+.card__duration {
+    font-size: 12px;
+    font-weight: 700;
+    color: #a0aec0;
+    letter-spacing: 1px;
+}
+
+.card__bottom {
+    padding: 32px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1;
+}
+
+.card__target {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.card__features-list {
+    list-style-type: none;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.card__features-list li {
+    font-size: 15px;
+    font-weight: 500;
+    color: #4a5568;
+}
+
+/* Action CTA Buttons */
+.card__btn {
+    width: 100%;
+    max-width: 240px;
+    padding: 14px 0;
+    border: none;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: auto; /* Pushes button perfectly to the absolute bottom line */
+    transition: all 300ms ease;
+}
+
+.card__btn--personal {
+    background-color: #319795;
+    color: white;
+}
+
+.card__btn--enterprise {
+    background-color: #f56565;
+    color: white;
+}
+
+.card__btn:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+.pricing__card--business {
+    background: linear-gradient(135deg, #6415ff 0%, #4d00e2 100%);
+    border: none;
+    box-shadow: 0 20px 40px rgba(100, 21, 255, 0.25);
+    transform: scale(1.03); /* Makes it pop out slightly larger than the others */
+}
+
+.pricing__card--business * {
+    color: white !important; /* Force internal text layers to render cleanly as white */
+}
+
+.pricing__card--business .card__top {
+    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.pricing__card--business .card__duration,
+.pricing__card--business .card__features-list li {
+    opacity: 0.8;
+}
+
+.card__btn--business {
+    background-color: white;
+    color: #6415ff !important;
+}
+
+.card__btn--business:hover {
+    background-color: #f7fafc;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
 }
 
 
@@ -773,10 +919,10 @@ MOBILE RESPONSIVENESS ↓
         text-align: center;
     }
     .quality__btn {
-        align-self: center; /* Centers the button inside stack configurations */
+        align-self: center; 
     }
     .quality__dot-accent {
-        display: none; /* Safely hides the hanging desktop dot matrix on tight screens */
+        display: none;
     }
 }
 
@@ -791,5 +937,18 @@ MOBILE RESPONSIVENESS ↓
     }
     .steps__dot-accent {
         display: none; 
+    }
+}
+
+@media (max-width: 992px) {
+    .pricing__cards-container {
+        flex-direction: column; /* Stack vertically instead of horizontally */
+        align-items: center;
+        gap: 40px;
+    }
+    .pricing__card {
+        width: 100%;
+        max-width: 400px;
+        transform: none !important; /* Disables scaling pops when single-file stacked */
     }
 }
