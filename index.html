@@ -14,38 +14,28 @@
 
 <body>
     <section id="landing">
-        <nav>
+        <nav class="nav__container">
             <div class="row nav__row">
                 <div class="nav__logo">
-                <img src="assets/logo.2c489fc453a1783cbadacf914efa3df6.svg" class="logo">
-                <h1>Treact</h1>
+                    <img src="assets/logo.2c489fc453a1783cbadacf914efa3df6.svg" class="logo__img">
+                    <h1>Treact</h1>
                 </div>
-                <li>
-                    <a href="#About" class="nav__link">About</a>
-                </li>
-                <li>
-                    <a href="#Blog" class="nav__link">Blog</a>
-                </li>
-                <li>
-                    <a href="#Pricing" class="nav__link">Pricing</a>
-                </li>
-                <li>
-                    <a href="#Contact Us" class="nav__link">Contact Us</a>
-                </li>
-                <li>
-                    <a href="#Login" class="nav__link">Login</a>
-                </li>
-                <li>
-                    <a href="#Signup" class="nav__link--bordered">Signup</a>
-                </li>
-                <button class="btn__menu" onclick="openMenu()">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
-                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="btn__menu--svg">
-                        <line x1="3" y1="12" x2="21" y2="12"></line>
-                        <line x1="3" y1="6" x2="21" y2="6"></line>
-                        <line x1="3" y1="18" x2="21" y2="18"></line>
-                    </svg>
+                
+                <div class="nav__links-wrapper">
+                    <ul class="nav__links">
+                        <li><a href="#about" class="nav__link">About</a></li>
+                        <li><a href="#blog" class="nav__link">Blog</a></li>
+                        <li><a href="#pricing" class="nav__link">Pricing</a></li>
+                        <li><a href="#contact" class="nav__link nav__link--primary">Contact Us</a></li>
+                    </ul>
+                    <div class="nav__actions">
+                        <a href="#login" class="nav__link nav__link--login">Login</a>
+                        <a href="#signup" class="nav__btn--signup">Sign Up</a>
+                    </div>
+                </div>
+
+                <button class="nav__menu-toggle" aria-label="Toggle Navigation">
+                    <i class="fas fa-bars"></i>
                 </button>
             </div>
         </nav>
